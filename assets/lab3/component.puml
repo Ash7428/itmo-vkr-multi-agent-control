@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam componentStyle uml2
+skinparam shadowing false
+
+component "Агент-лидер" as Leader
+component "Канал связи" as Network
+
+package "Агент-ведомый" {
+    component "Оценивание состояния" as Estimator
+    component "Регулятор" as Controller
+    component "Динамический объект" as Agent
+}
+
+Leader --> Network : Данные о движении
+Network --> Estimator : Данные с задержкой
+Estimator --> Controller : Оценка состояния лидера
+Controller --> Agent : Управляющее воздействие
+Agent --> Controller : Собственное состояние
+@enduml
